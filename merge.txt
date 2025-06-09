@@ -1,1 +1,1 @@
-Original line from main branch
+This line is from the conflict-demo branch.
