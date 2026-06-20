@@ -208,12 +208,13 @@ function UserDropdown({ userName }: { userName: string }) {
           >
             <User className="h-4 w-4" /> View Profile
           </Link>
-          <button
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          <Link
+            href="/settings"
             onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
             <Settings className="h-4 w-4" /> Settings
-          </button>
+          </Link>
           <div className="border-t border-slate-100 dark:border-slate-800 mt-1 pt-1">
             <button
               onClick={() => signOut({ callbackUrl: "/login" })}
