@@ -125,11 +125,10 @@ export default function SettingsPage() {
             </div>
           </Row>
 
-          <Row label="Language" description="Interface display language">
-            <select className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-700 dark:text-slate-200 outline-none">
-              <option value="en">English</option>
-              <option value="pl">Polski</option>
-            </select>
+          <Row label="Language" description="Interface language">
+            <span className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-500 dark:text-slate-400">
+              English
+            </span>
           </Row>
         </Section>
 
