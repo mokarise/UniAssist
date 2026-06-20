@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String        @id @default(cuid())
+  name        String
+  email       String        @unique
+  password    String
+  studentId   String        @unique
+  program     String
+  createdAt   DateTime      @default(now())
+  grades      Grade[]
+  chatMessages ChatMessage[]
+}
+
+model Course {
+  id       String  @id @default(cuid())
+  name     String
+  code     String  @unique
+  ects     Int
+  semester Int
+  grades   Grade[]
+}
+
+model Grade {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  grade     Float
+  year      Int
+  semester  Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
