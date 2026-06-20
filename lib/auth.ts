@@ -19,16 +19,10 @@ export const authOptions: NextAuthOptions = {
             where: { email: credentials.email },
           })
 
-          if (!user) {
-            console.error("Auth: user not found for email", credentials.email)
-            return null
-          }
+          if (!user) return null
 
           const isValid = await bcrypt.compare(credentials.password, user.password)
-          if (!isValid) {
-            console.error("Auth: invalid password for email", credentials.email)
-            return null
-          }
+          if (!isValid) return null
 
           return {
             id: user.id,
@@ -37,8 +31,7 @@ export const authOptions: NextAuthOptions = {
             studentId: user.studentId,
             program: user.program,
           }
-        } catch (error) {
-          console.error("Auth error:", error)
+        } catch {
           return null
         }
       },
@@ -68,5 +61,4 @@ export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
   },
-  debug: process.env.NODE_ENV === "production",
 }

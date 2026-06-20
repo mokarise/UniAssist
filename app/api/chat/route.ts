@@ -52,6 +52,9 @@ Q: What student services are available?
 A: Academic advising, career counseling, psychological counseling, disability services, international student support, scholarship office, and sports facilities.
 
 ### Campus & Facilities
+Q: What are the Dean's office hours? Is the Dean's office open tomorrow?
+A: The Dean's Office is open Monday–Friday 9:00–15:00, Building A, Room 101. It is closed on weekends and public holidays. For urgent matters outside office hours, email dean@uniassist.edu.
+
 Q: What are the library hours?
 A: Library is open Mon–Sat 8:00–22:00, Sun 10:00–18:00. Digital library access is available 24/7 through the portal.
 
